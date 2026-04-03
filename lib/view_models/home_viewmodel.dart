@@ -9,6 +9,10 @@ class HomeViewModel extends ChangeNotifier {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
+  HomeViewModel() {
+    fetchBills();
+  }
+
   Future<void> fetchBills() async {
     _isLoading = true;
     notifyListeners();

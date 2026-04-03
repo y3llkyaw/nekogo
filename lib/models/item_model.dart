@@ -2,7 +2,7 @@ import 'dart:convert';
 
 class ItemModel {
   int? id;
-  int? billId; // Foreign key
+  int billId; // Foreign key
   String name;
   double price;
   List<String?> participants;
@@ -10,7 +10,7 @@ class ItemModel {
 
   ItemModel({
     this.id,
-    this.billId,
+    required this.billId,
     required this.name,
     required this.price,
     required this.participants,
@@ -20,7 +20,7 @@ class ItemModel {
   Map<String, dynamic> toMap() {
     return {
       if (id != null) 'id': id,
-      if (billId != null) 'billId': billId,
+      'billId': billId,
       'name': name,
       'price': price,
       'participants': jsonEncode(participants),
@@ -30,8 +30,8 @@ class ItemModel {
 
   factory ItemModel.fromMap(Map<String, dynamic> map) {
     return ItemModel(
-      id: map['id'] as int?,
-      billId: map['billId'] as int?,
+      id: map['id'],
+      billId: map['billId'],
       name: map['name'] as String,
       price: (map['price'] as num).toDouble(),
       participants: (jsonDecode(map['participants'] as String) as List<dynamic>)

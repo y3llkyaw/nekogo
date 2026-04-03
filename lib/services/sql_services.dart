@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import 'package:splitbill/models/bill_model.dart';
@@ -19,11 +21,7 @@ class SqlServices {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(
-      path,
-      version: 1,
-      onCreate: _createDB,
-    );
+    return await openDatabase(path, version: 1, onCreate: _createDB);
   }
 
   Future _createDB(Database db, int version) async {
@@ -54,7 +52,7 @@ class SqlServices {
     final db = await instance.database;
     final id = await db.insert('bills', bill.toMap());
     bill.id = id;
-    
+
     // Insert items if any
     for (var item in bill.items) {
       item.billId = id;
@@ -66,9 +64,11 @@ class SqlServices {
   Future<List<BillModel>> getBills() async {
     final db = await instance.database;
     final result = await db.query('bills');
-    
-    List<BillModel> bills = result.map((json) => BillModel.fromMap(json)).toList();
-    
+
+    List<BillModel> bills = result
+        .map((json) => BillModel.fromMap(json))
+        .toList();
+
     // Fetch items for each bill
     for (var bill in bills) {
       if (bill.id != null) {
@@ -105,6 +105,7 @@ class SqlServices {
   }
 
   Future<List<ItemModel>> getItemsForBill(int billId) async {
+    log("getting items");
     final db = await instance.database;
     final result = await db.query(
       'items',

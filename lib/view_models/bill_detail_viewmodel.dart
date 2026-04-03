@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:splitbill/models/bill_model.dart';
 import 'package:splitbill/models/item_model.dart';
@@ -6,6 +7,16 @@ import 'package:splitbill/services/sql_services.dart';
 class BillDetailViewmodel extends ChangeNotifier {
   late BillModel _bill;
   BillModel get bill => _bill;
+
+  void getItemsForBill(int id) async {
+    var items = await SqlServices.instance.getItemsForBill(id);
+    _bill.items = items;
+    notifyListeners();
+  }
+
+  void initBill(BillModel bill) {
+    _bill = bill;
+  }
 
   void setBill(BillModel bill) {
     _bill = bill;
@@ -22,11 +33,22 @@ class BillDetailViewmodel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void addItem(String name, double price, List<String> participants) async {
-    var item = await SqlServices.instance.insertItem(
-      ItemModel(name: name, price: price, participants: participants),
+  void addItem(
+    String name,
+    double price,
+    List<String> participants,
+    List<String> firstPay,
+  ) async {
+    log("adding item");
+    final item = ItemModel(
+      billId: _bill.id!,
+      name: name,
+      price: price,
+      participants: participants,
+      firstPay: firstPay,
     );
-    _bill.items.add(item);
+    var result = await SqlServices.instance.insertItem(item);
+    _bill.items.add(result);
     notifyListeners();
   }
 
