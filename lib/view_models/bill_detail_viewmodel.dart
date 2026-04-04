@@ -14,6 +14,12 @@ class BillDetailViewmodel extends ChangeNotifier {
     notifyListeners();
   }
 
+  void updateBill() async {
+    log(_bill.participants.toString());
+    await SqlServices.instance.updateBill(_bill);
+    notifyListeners();
+  }
+
   void initBill(BillModel bill) {
     _bill = bill;
   }
@@ -35,16 +41,16 @@ class BillDetailViewmodel extends ChangeNotifier {
 
   void addItem(
     String name,
-    double price,
-    List<String> participants,
-    List<String> firstPay,
+    int price,
+    List<String?> participants,
+    List<Map<String, int>> firstPay,
   ) async {
     log("adding item");
     final item = ItemModel(
       billId: _bill.id!,
       name: name,
       price: price,
-      participants: participants,
+      participants: List.from(participants),
       firstPay: firstPay,
     );
     var result = await SqlServices.instance.insertItem(item);
@@ -56,5 +62,51 @@ class BillDetailViewmodel extends ChangeNotifier {
     await SqlServices.instance.deleteItem(item.id!);
     _bill.items.remove(item);
     notifyListeners();
+  }
+
+  void updateItem(ItemModel item) async {
+    await SqlServices.instance.updateItem(item);
+    notifyListeners();
+  }
+
+  List<DataRow> calulate(ItemModel item) {
+    List<DataRow> rows = [];
+    double pricePerPerson = item.price / item.participants.length;
+    for (String? name in _bill.participants) {
+      var total = pricePerPerson;
+      if (!item.participants.contains(name)) {
+        total = 0;
+      }
+      for (Map fp in item.firstPay) {
+        print(fp.values);
+        total = total - (fp[name] ?? 0);
+      }
+      rows.add(
+        DataRow(
+          cells: [
+            DataCell(
+              Checkbox(
+                value: item.participants.contains(name),
+                onChanged: (v) {
+                  if (item.participants.contains(name)) {
+                    item.participants.remove(name);
+                  } else {
+                    item.participants.add(name);
+                  }
+                  updateItem(item);
+                  notifyListeners();
+                },
+              ),
+            ),
+            DataCell(Text(name.toString())),
+            item.participants.contains(name)
+                ? DataCell(Text(total < 0 ? "0" : total.round().toString()))
+                : DataCell(Text("0")),
+            DataCell(Text(total < 0 ? (total.round() * -1).toString() : "0")),
+          ],
+        ),
+      );
+    }
+    return rows;
   }
 }

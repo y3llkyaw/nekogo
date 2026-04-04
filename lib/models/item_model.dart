@@ -4,9 +4,9 @@ class ItemModel {
   int? id;
   int billId; // Foreign key
   String name;
-  double price;
+  int price;
   List<String?> participants;
-  List<String?> firstPay;
+  List<Map<String, int>> firstPay;
 
   ItemModel({
     this.id,
@@ -33,12 +33,12 @@ class ItemModel {
       id: map['id'],
       billId: map['billId'],
       name: map['name'] as String,
-      price: (map['price'] as num).toDouble(),
+      price: (map['price'] as num).toInt(),
       participants: (jsonDecode(map['participants'] as String) as List<dynamic>)
           .map((e) => e as String?)
           .toList(),
       firstPay: (jsonDecode(map['firstPay'] as String) as List<dynamic>)
-          .map((e) => e as String?)
+          .map((e) => Map<String, int>.from(e as Map))
           .toList(),
     );
   }

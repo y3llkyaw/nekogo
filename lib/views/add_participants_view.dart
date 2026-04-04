@@ -40,6 +40,7 @@ class _AddParticipantsViewState extends State<AddParticipantsView> {
                     if (controller.text.isNotEmpty) {
                       viewModel.addParticipant(controller.text);
                       controller.clear();
+                      viewModel.updateBill();
                     }
                   },
                 ),
@@ -54,8 +55,9 @@ class _AddParticipantsViewState extends State<AddParticipantsView> {
                     label: Text(e!, style: TextStyle(fontSize: 15)),
                     deleteIcon: Icon(Icons.close),
                     deleteIconColor: Colors.red,
-                    onDeleted: () {
+                    onDeleted: () async {
                       viewModel.removeParticipant(e);
+                      viewModel.updateBill();
                     },
                   ),
                 )

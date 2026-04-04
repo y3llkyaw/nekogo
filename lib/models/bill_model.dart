@@ -11,8 +11,8 @@ class BillModel {
     this.id,
     required this.participants,
     required this.name,
-    this.items = const [],
-  });
+    List<ItemModel>? items,
+  }) : items = items ?? [];
 
   Map<String, dynamic> toMap() {
     return {
