@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:splitbill/theme/theme.dart';
 import 'package:splitbill/view_models/bill_detail_viewmodel.dart';
 import 'package:splitbill/view_models/home_viewmodel.dart';
 import 'package:splitbill/views/home_view.dart';
@@ -21,10 +23,11 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Flutter Demo',
+        home: const HomePage(),
         theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF006C4C)),
+          colorScheme: lightColorScheme,
+          textTheme: GoogleFonts.interTextTheme(),
         ),
-        home: HomePage(),
       ),
     );
   }

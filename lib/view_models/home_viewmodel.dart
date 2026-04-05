@@ -31,13 +31,14 @@ class HomeViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> insertBill(BillModel bill) async {
+  Future<BillModel> insertBill(BillModel bill) async {
     _isLoading = true;
     notifyListeners();
-    await SqlServices.instance.insertBill(bill);
-    _bills.add(bill);
+    final newBill = await SqlServices.instance.insertBill(bill);
+    _bills.add(newBill);
     _isLoading = false;
     notifyListeners();
+    return newBill;
   }
 
   Future<void> updateBill(BillModel bill) async {

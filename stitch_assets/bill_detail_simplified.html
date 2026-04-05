@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bill Detail - Sharks</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#006852",
+                    "primary-container": "#9ef3d6",
+                    "inverse-primary": "#a9ffe1",
+                    "primary-fixed": "#9ef3d6",
+                    "surface-variant": "#d6e6db",
+                    "primary-fixed-dim": "#90e5c8",
+                    "error": "#a83836",
+                    "primary": "#036c55",
+                    "surface": "#f4fbf4",
+                    "secondary-fixed": "#cee8de",
+                    "primary-dim": "#005f4a",
+                    "inverse-surface": "#09100c",
+                    "tertiary-fixed": "#b8f2f9",
+                    "on-tertiary": "#e9fdff",
+                    "outline-variant": "#a6b6ab",
+                    "error-dim": "#67040d",
+                    "on-error-container": "#6e0a12",
+                    "on-secondary-container": "#3f574f",
+                    "tertiary-container": "#b8f2f9",
+                    "on-tertiary-fixed": "#034a50",
+                    "inverse-on-surface": "#979f99",
+                    "on-surface": "#28352e",
+                    "surface-container-highest": "#d6e6db",
+                    "surface-bright": "#f4fbf4",
+                    "on-background": "#28352e",
+                    "on-primary-container": "#005d49",
+                    "on-surface-variant": "#546259",
+                    "secondary-container": "#cee8de",
+                    "on-secondary": "#e4fff4",
+                    "on-tertiary-container": "#215d63",
+                    "tertiary": "#2d676d",
+                    "tertiary-dim": "#1e5b61",
+                    "secondary": "#4c645c",
+                    "on-tertiary-fixed-variant": "#2d676d",
+                    "error-container": "#fa746f",
+                    "background": "#f4fbf4",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-fixed": "#004938",
+                    "surface-container": "#e5f1e7",
+                    "outline": "#6f7e75",
+                    "on-error": "#fff7f6",
+                    "secondary-fixed-dim": "#c0dad0",
+                    "tertiary-fixed-dim": "#aae4eb",
+                    "on-secondary-fixed": "#2d443d",
+                    "on-primary": "#e4fff3",
+                    "surface-dim": "#ceded3",
+                    "surface-container-low": "#ecf6ee",
+                    "on-secondary-fixed-variant": "#486058",
+                    "secondary-dim": "#405850",
+                    "surface-container-high": "#deece1",
+                    "surface-tint": "#036c55"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f4fbf4] dark:bg-[#0a0f0a] flex items-center justify-between px-6 h-16 w-full">
+<button class="text-[#036c55] dark:text-[#00c091] hover:bg-[#ecf6ee] dark:hover:bg-[#1a241d] transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-['Manrope'] font-bold text-lg tracking-tight text-[#036c55] dark:text-[#00c091]">Bill Detail</h1>
+<button class="text-[#036c55] dark:text-[#00c091] hover:bg-[#ecf6ee] dark:hover:bg-[#1a241d] transition-colors active:scale-95 duration-150 p-2 rounded-full">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-20 px-4 max-w-lg mx-auto w-full pb-12">
+<!-- Hero Section: Editorial Clarity -->
+<section class="mb-8 text-center py-6">
+<span class="text-on-surface-variant font-label text-sm uppercase tracking-widest mb-1 block">Item Name</span>
+<h2 class="headline-font text-5xl font-extrabold text-on-surface tracking-tight mb-2">Sharks</h2>
+<div class="inline-flex items-center gap-1 text-primary">
+<span class="text-lg font-medium opacity-70">USD</span>
+<span class="headline-font text-4xl font-bold">10,000</span>
+</div>
+</section>
+<!-- Backers Section: Tonal Layering -->
+<section class="mb-8">
+<div class="bg-surface-container-low rounded-3xl p-6 shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-4">
+<h3 class="headline-font font-bold text-on-surface-variant">The Backers who pay the bill for this items</h3>
+<span class="material-symbols-outlined text-primary">expand_more</span>
+</div>
+<!-- Primary Payer Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-4 flex items-center justify-between shadow-[0_4px_20px_rgba(40,53,46,0.04)]">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold headline-font">
+                            SN
+                        </div>
+<div>
+<p class="font-bold text-on-surface">SHN</p>
+<p class="text-xs text-on-surface-variant">Primary Payer</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline font-bold text-primary">10,000</p>
+<p class="text-[10px] uppercase tracking-tighter text-on-surface-variant">Settled</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Split Details Table: Digital Ledger Style -->
+<section>
+<div class="flex items-center justify-between mb-4 px-2">
+<h3 class="headline-font font-bold text-lg">Split Details</h3>
+<span class="text-xs font-medium text-on-surface-variant bg-surface-container-highest px-3 py-1 rounded-full">3 Participants</span>
+</div>
+<div class="bg-surface-container-low rounded-3xl overflow-hidden p-2">
+<table class="w-full text-left border-separate border-spacing-y-2">
+<thead>
+<tr class="text-on-surface-variant text-[11px] font-label uppercase tracking-wider">
+<th class="px-4 py-2 font-medium">Involve</th>
+<th class="px-2 py-2 font-medium">Names</th>
+<th class="px-2 py-2 font-medium text-right">Pay</th>
+<th class="px-4 py-2 font-medium text-right">Get</th>
+</tr>
+</thead>
+<tbody class="space-y-2">
+<!-- Row 1: YHK (Unselected) -->
+<tr class="bg-surface-container-low/50 transition-all">
+<td class="px-4 py-4 rounded-l-2xl">
+<div class="w-6 h-6 border-2 border-outline-variant rounded-md flex items-center justify-center bg-surface-container-lowest">
+</div>
+</td>
+<td class="px-2 py-4">
+<span class="font-medium text-on-surface-variant opacity-60">YHK</span>
+</td>
+<td class="px-2 py-4 text-right">
+<span class="font-headline text-on-surface-variant opacity-60">0</span>
+</td>
+<td class="px-4 py-4 text-right rounded-r-2xl">
+<span class="font-headline text-on-surface-variant opacity-60">0</span>
+</td>
+</tr>
+<!-- Row 2: SHN (Selected) -->
+<tr class="bg-surface-container-lowest shadow-sm">
+<td class="px-4 py-4 rounded-l-2xl">
+<div class="w-6 h-6 bg-primary rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
+</div>
+</td>
+<td class="px-2 py-4">
+<span class="font-bold text-on-surface">SHN</span>
+</td>
+<td class="px-2 py-4 text-right">
+<span class="font-headline font-semibold text-on-surface">0</span>
+</td>
+<td class="px-4 py-4 text-right rounded-r-2xl">
+<span class="font-headline font-bold text-primary">5,000</span>
+</td>
+</tr>
+<!-- Row 3: EKS (Selected) -->
+<tr class="bg-surface-container-lowest shadow-sm">
+<td class="px-4 py-4 rounded-l-2xl">
+<div class="w-6 h-6 bg-primary rounded-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px] text-on-primary">check</span>
+</div>
+</td>
+<td class="px-2 py-4">
+<span class="font-bold text-on-surface">EKS</span>
+</td>
+<td class="px-2 py-4 text-right">
+<span class="font-headline font-bold text-error">5,000</span>
+</td>
+<td class="px-4 py-4 text-right rounded-r-2xl">
+<span class="font-headline font-semibold text-on-surface">0</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Summary Floating Card -->
+</main>
+<!-- BottomNavBar -->
+</body></html>

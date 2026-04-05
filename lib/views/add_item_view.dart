@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:splitbill/view_models/bill_detail_viewmodel.dart';
 
-class AddItemView extends StatefulWidget {
-  const AddItemView({super.key});
+class AddItemSheet extends StatefulWidget {
+  const AddItemSheet({super.key});
 
   @override
-  State<AddItemView> createState() => _AddItemViewState();
+  State<AddItemSheet> createState() => _AddItemSheetState();
 }
 
-class _AddItemViewState extends State<AddItemView> {
+class _AddItemSheetState extends State<AddItemSheet> {
   final TextEditingController itemName = TextEditingController();
   final TextEditingController totoalPrice = TextEditingController();
   final TextEditingController backedPrice = TextEditingController();
@@ -30,13 +30,27 @@ class _AddItemViewState extends State<AddItemView> {
   Widget build(BuildContext context) {
     final viewModel = context.watch<BillDetailViewmodel>();
 
-    return Scaffold(
-      appBar: AppBar(title: Text("Add Item"), centerTitle: true),
-      body: Container(
-        padding: EdgeInsets.all(20),
-        child: Column(
-          spacing: 20,
-          children: [
+    return Padding(
+      padding: EdgeInsets.only(
+        bottom: MediaQuery.of(context).viewInsets.bottom,
+        left: 20,
+        right: 20,
+        top: 20,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text(
+                "Add Item",
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, letterSpacing: -0.5),
+              ),
+              IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
+            ],
+          ),
+          const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 20,
@@ -45,7 +59,17 @@ class _AddItemViewState extends State<AddItemView> {
                   flex: 2,
                   child: TextField(
                     controller: itemName,
-                    decoration: InputDecoration(labelText: "Item Name"),
+                    decoration: InputDecoration(
+                      labelText: "Item Name",
+                      filled: true,
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerLow,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
                   ),
                 ),
                 Expanded(
@@ -53,7 +77,14 @@ class _AddItemViewState extends State<AddItemView> {
                     controller: totoalPrice,
                     decoration: InputDecoration(
                       labelText: "Price",
-                      border: OutlineInputBorder(),
+                      filled: true,
+                      fillColor: Theme.of(
+                        context,
+                      ).colorScheme.surfaceContainerLow,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        borderSide: BorderSide.none,
+                      ),
                     ),
                     keyboardType: TextInputType.number,
                   ),
@@ -70,7 +101,14 @@ class _AddItemViewState extends State<AddItemView> {
                     child: DropdownMenu(
                       controller: participants,
                       inputDecorationTheme: InputDecorationTheme(
-                        border: InputBorder.none,
+                        filled: true,
+                        fillColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerLow,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide.none,
+                        ),
                       ),
                       dropdownMenuEntries: viewModel.bill.participants
                           .map((e) => DropdownMenuEntry(value: e, label: e!))
@@ -83,14 +121,34 @@ class _AddItemViewState extends State<AddItemView> {
                       keyboardType: TextInputType.number,
                       decoration: InputDecoration(
                         labelText: "Amount",
-                        border: InputBorder.none,
+                        filled: true,
+                        fillColor: Theme.of(
+                          context,
+                        ).colorScheme.surfaceContainerLow,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          borderSide: BorderSide.none,
+                        ),
                         suffixIcon: IconButton(
                           onPressed: () {
+                            if (participants.text.isEmpty ||
+                                backedPrice.text.isEmpty) {
+                              return;
+                            }
+                            String newPayer = participants.text.toString();
+                            if (firstPay.any((e) => e.containsKey(newPayer))) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    '$newPayer is already added as a payer.',
+                                  ),
+                                ),
+                              );
+                              return;
+                            }
                             setState(() {
                               firstPay.add({
-                                participants.text.toString(): int.parse(
-                                  backedPrice.text.trim(),
-                                ),
+                                newPayer: int.parse(backedPrice.text.trim()),
                               });
                             });
                             log(firstPay.toString());
@@ -103,31 +161,65 @@ class _AddItemViewState extends State<AddItemView> {
                 ],
               ),
             ),
-            Expanded(
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 180),
               child: ListView.builder(
+                shrinkWrap: true,
                 itemCount: firstPay.length,
                 itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(firstPay[index].keys.first),
-                    subtitle: Text(firstPay[index].values.first.toString()),
+                  return Card(
+                    color: Theme.of(context).colorScheme.surfaceContainerLowest,
+                    elevation: 0,
+                    margin: const EdgeInsets.only(bottom: 8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(
+                        color: Theme.of(
+                          context,
+                        ).colorScheme.outlineVariant.withValues(alpha: 0.2),
+                      ),
+                    ),
+                    child: ListTile(
+                      title: Text(firstPay[index].keys.first),
+                      subtitle: Text(firstPay[index].values.first.toString()),
+                      trailing: IconButton(
+                        icon: Icon(
+                          Icons.delete_outline,
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                        onPressed: () {
+                          setState(() {
+                            firstPay.removeAt(index);
+                          });
+                        },
+                      ),
+                    ),
                   );
                 },
               ),
             ),
-            OutlinedButton(
+            const SizedBox(height: 8),
+            FilledButton(
               onPressed: () {
+                if (itemName.text.isEmpty || totoalPrice.text.isEmpty) {
+                  return;
+                }
                 viewModel.addItem(
                   itemName.text.toString(),
                   int.parse(totoalPrice.text),
                   viewModel.bill.participants,
                   firstPay,
                 );
+                Navigator.of(context).pop();
               },
-              child: Text("Add Item"),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(double.infinity, 50),
+              ),
+              child: const Text("Add Item"),
             ),
+            const SizedBox(height: 24),
           ],
         ),
-      ),
     );
   }
 }
