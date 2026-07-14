@@ -41,6 +41,7 @@ dependencies:
   data_table_2: ^2.7.2
   dio: ^5.9.2
   google_fonts: ^8.0.2
+  rename_app: ^1.6.5
 
 dev_dependencies:
   flutter_test:

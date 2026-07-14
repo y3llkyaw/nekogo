@@ -23,6 +23,19 @@ class HomePage extends StatelessWidget {
           style: TextStyle(fontSize: 20, letterSpacing: -0.5),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            onPressed: () {
+              showAboutDialog(
+                context: context,
+                applicationName: "Split Bill",
+                applicationVersion: "1.0.0",
+                applicationLegalese: "Created by yehtetkyaw",
+              );
+            },
+          ),
+        ],
       ),
       body: Stack(
         children: [
